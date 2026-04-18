@@ -1,11 +1,20 @@
-import { Component, signal } from '@angular/core';
+// src/app/app.component.ts
+import { Component } from '@angular/core';
+import { RegistrationWizardComponent } from './registration-wizard/registration-wizard';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [RegistrationWizardComponent], // ⚠️ IMPORTANTE: se registra aquí
+  template: `
+    <app-registration-wizard></app-registration-wizard>
+  `,
+  styles: [`
+    :host {
+      display: block;
+      min-height: 100vh;
+    }
+  `]
 })
-export class App {
-  protected readonly title = signal('angular-wizard-portfolio');
+export class AppComponent {
 }
